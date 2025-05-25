@@ -53,6 +53,13 @@ async function run() {
       const result = await plantsCollection.insertOne(newPlant);
       res.send(result);
     })
+
+    app.put('/plants/:id', async(req, res) =>{
+      const id = req.params.id;
+      const plant = req.body;
+      console.log(id);
+      console.log(plant);
+    })
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
