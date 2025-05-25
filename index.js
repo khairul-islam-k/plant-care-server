@@ -43,7 +43,9 @@ async function run() {
 
     app.get('/email/:email', async(req, res) => {
       const email = req.params.email;
-      console.log(email);
+      const query = {email};
+      const result = await plantsCollection.find(query).toArray();
+      res.send(result);
     })
 
     app.post('/plants', async(req, res) => {
