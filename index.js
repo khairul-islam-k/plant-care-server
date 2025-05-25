@@ -66,6 +66,13 @@ async function run() {
       const result = await plantsCollection.updateOne(filter,updateDoc,options);
       res.send(result);
     })
+
+    app.delete('/plants/:id', async(req, res) => {
+      const id = req.params.id;
+      const query = {_id: new ObjectId(id)};
+      const result = await plantsCollection.deleteOne(query);
+      res.send(result);
+    })
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
