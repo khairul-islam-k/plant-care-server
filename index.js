@@ -41,7 +41,7 @@ async function run() {
       res.send(result);
     })
 
-    app.get('/plants/:email', async(req, res) => {
+    app.get('/email/:email', async(req, res) => {
       const email = req.params.email;
       console.log(email);
     })
