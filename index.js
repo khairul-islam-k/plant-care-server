@@ -57,8 +57,14 @@ async function run() {
     app.put('/plants/:id', async(req, res) =>{
       const id = req.params.id;
       const plant = req.body;
-      console.log(id);
-      console.log(plant);
+      const filter = {_id: new ObjectId(id)};
+      const updateDoc = {
+        $set: plant
+      }
+
+      const options = {upsert:true};
+      const result = await plantsCollection.updateOne(filter,updateDoc,options);
+      res.send(result);
     })
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
